@@ -133,7 +133,7 @@ button {
 }
 
 .section {
-  padding-block: clamp(80px, 11vw, 140px);
+  padding-block: clamp(64px, 8vw, 108px);
   border-top: 1px solid var(--line);
 }
 
