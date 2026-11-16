@@ -3,15 +3,17 @@ title: iCars
 role: Blender Add-on Developer & Designer
 period: Winter 2025
 order: 4
-summary: Traffic simulation, car rigging and crash physics for Blender — real-time urban traffic synchronized with iCity, drifting with dynamic tire marks, and a custom vehicle physics model.
+summary: Vehicle animation, drivable physics and city traffic for Blender — a drift-aware path animation tool, a game-style driving system with full physics control, and traffic simulation on iCity's procedural cities.
 tags: [Python, Blender API, Vehicle physics, Traffic simulation]
 stats:
   - { value: '300+', label: 'sales on Superhive' }
   - { value: '700+', label: 'downloads' }
+  - { value: '3', label: 'core systems' }
 highlights:
-  - Designed iCars, a Blender add-on featuring real-time urban traffic synchronized with iCity.
-  - Developed a vehicle animation system for realistic drifting and dynamic tire marks.
-  - Built a custom Python physics system to precisely control vehicle weight, suspension and dynamics.
+  - Built a path-based animation system — draw a curve, and the car's drift is precomputed with a preview of where the car will be further along the path; drift angle and speed are edited in a GUI.
+  - Developed a drivable physics system — keyboard-controlled like a game — on a custom Python physics model that exposes weight, suspension stiffness and the other vehicle properties.
+  - Created a traffic system that connects to iCity's procedural city generation and simulates realistic traffic across a city block, with roundabouts, stops and speed limits.
+  - Added dynamic tire marks that follow the car as it drifts.
 cover: ../../assets/projects/icars/rain-street.webp
 coverAlt: A double-decker bus and a sports car on a wet city street
 gallery:
@@ -30,27 +32,31 @@ links:
 
 ## Overview
 
-iCars fills iCity's streets with traffic and gives artists drivable, physically believable cars. It is sold
-on Superhive as a full bundle or as separate Vehicles, Animation and Traffic packs, plus a free edition.
+iCars covers the three things artists need from cars in a scene: animating a hero car quickly, driving one
+with believable physics, and filling a whole city with traffic. It is sold on Superhive as a full bundle or
+as separate Vehicles, Animation and Traffic packs, plus a free edition.
 
 ## Breakdown
 
-### Traffic
+### Animation system
 
-Vehicles follow the lanes of an iCity street network in real time, so a generated city comes with traffic
-already flowing through its intersections. A debug view shows lanes and directions while setting it up.
+The artist draws a path and the system precomputes how the car will drift along it, previewing where the
+car will be further down the curve. Drift angle and speed are adjusted in a GUI and the preview updates,
+so a car animation becomes a matter of editing a curve and a few values instead of keyframing by hand.
+Tire marks are generated as the car slides.
 
-### Vehicle physics
+### Physics system
 
-A custom physics model written in Python controls weight, suspension and handling precisely, and crash
-animations can be produced without keyframing (see the crash VFX video).
+Any car can be driven with the keyboard, like in a game. Underneath is a custom physics model written in
+Python, with every property exposed: weight, suspension stiffness and the rest of the vehicle's handling.
 
-### Driving and drifting
+### Traffic system
 
-Cars can be driven along a curve with speed control and a ghost preview of the path; the animation system
-handles drifting and lays down tire marks dynamically as the car slides.
+Connected to iCity's procedural city generation, the traffic system simulates realistic traffic across a
+city block — vehicles follow the lanes and handle roundabouts, stops and speed limits — so a generated city
+comes with traffic already flowing.
 
-### Rigging
+### Vehicle library and rigging
 
-Any car model can be rigged with steering and wheel controls and added to the vehicle browser alongside the
-built-in library.
+Cars are rigged with steering and wheel controls and live in a vehicle browser, which custom car models
+can be added to.
