@@ -37,8 +37,6 @@ gallery:
   - src: ../../assets/projects/terrain-engine/before-after.webp
     alt: 'Color bake before and after the simulation layers (top-down).'
     wide: true
-links:
-  - { label: 'Explore the presets in 3D', url: '/#top' }
 ---
 
 ## Overview
@@ -49,9 +47,8 @@ Layers can be masked by any data map (height, slope, flow, wear, curvature…), 
 only on high ground" or "rock where erosion wore the surface" come for free. The result is baked into a
 color map and a mesh with float attributes ready for Geometry Nodes scattering.
 
-The 3D terrain at the top of the home page is not a mock-up: it is the add-on's own output for five of its
-presets, exported headless from Blender and rendered in the browser. Every figure on this page is generated
-from the add-on's raw exports as well.
+Every figure on this page is generated from the add-on's own raw exports, produced headless in background
+Blender.
 
 ## Architecture
 
@@ -123,15 +120,3 @@ Full preset stacks at 1024², including the extra data maps, measured headless i
 | Swiss Alps | Stream power, droplet, thermal, snow | 2.4 s |
 | Alpine Mountains | Stream power, droplet, thermal | 3.1 s |
 | Canyon Mesas | Shallow-water pipe, thermal | 3.1 s |
-
-## How the hero viewer works
-
-For the home page I generated each preset twice in background Blender — the full stack, and the same stack
-with its simulation layers disabled — and exported heights, the color bake and the flow / wear / deposit maps.
-In the browser (Three.js, custom GLSL):
-
-- 16-bit heights are packed into two 8-bit channels of a lossless WebP and decoded exactly with `texelFetch`.
-- Fine detail comes from a 1024² normal map with the add-on's ambient occlusion packed into its blue channel.
-- The **Before → After** slider morphs between the two real states, driven by the flow map so drainage
-  channels carve first and ridges last.
-- Lighting uses soft shadows ray-marched through the heightfield; **Flow** and **Erosion** show the data maps.

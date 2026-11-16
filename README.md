@@ -1,9 +1,6 @@
 # Aaws Oday — Portfolio
 
-Personal portfolio built with [Astro](https://astro.build) and [Three.js](https://threejs.org).
-The home page hero renders real output of **Terrain Engine** (my GPU terrain add-on for Blender):
-six presets exported headless from Blender, with a before → after erosion slider and
-Color / Flow / Erosion / Clay views of the add-on's data maps.
+Personal portfolio built with [Astro](https://astro.build), deployed free on GitHub Pages.
 
 ## Run it locally
 
@@ -14,9 +11,7 @@ npm run build      # production build into dist/
 npm run preview    # serve the production build
 ```
 
-The dev site lives at `http://localhost:4321/Aaws_Oday_Portfolio/`. Hero URL options:
-`?still` (no animation — finished terrain, for screenshots), `?preset=island` (any preset key in
-`src/data/terrain-presets.json`) and `?mode=flow` (`color`, `flow`, `erosion`, `clay`).
+The dev site lives at `http://localhost:4321/Aaws_Oday_Portfolio/`.
 
 ## Where to edit things
 
@@ -25,12 +20,10 @@ The dev site lives at `http://localhost:4321/Aaws_Oday_Portfolio/`. Hero URL opt
 | Name, email, location, social links (empty `''` hides a link) | `src/data/site.ts` |
 | Focus areas, experience, skills | `src/data/site.ts` |
 | Projects (one Markdown file each) | `src/content/projects/*.md` |
-| Hero text and viewer controls | `src/components/Hero.astro` |
+| Hero text | `src/components/Hero.astro` |
 | About text | `src/components/About.astro` |
-| Your photo (optional) | put it at `src/assets/me.jpg` (or `.png` / `.webp`) — it appears in About |
+| Your photo | `src/assets/me.jpg` (or `.png` / `.webp`) — it appears in About |
 | Colors and fonts | `src/styles/global.css` (the `:root` block) |
-| Terrain viewer (shaders, lighting, camera) | `src/scripts/terrain.ts` |
-| Terrain presets shown in the hero | `public/terrain/<preset>/` + `src/data/terrain-presets.json` |
 | Link-preview image | `public/og.jpg` (1200 × 630) |
 
 ### Adding a project
@@ -50,7 +43,8 @@ highlights:
   - What you built and why it matters.
 cover: ../../assets/projects/my-project/cover.jpg   # optional
 coverAlt: Describe the image
-youtube: dQw4w9WgXcQ                                 # optional video id
+videos:                                              # optional YouTube videos
+  - { id: dQw4w9WgXcQ, title: 'Trailer' }
 links:
   - { label: 'Superhive', url: 'https://...' }
 ---
@@ -60,27 +54,18 @@ Longer write-up in Markdown.
 
 Until a project has a `cover`, the site draws a generated topographic placeholder for it.
 
-Each project's frontmatter also takes `stats` (key numbers), `gallery` (images; `alt` is the caption),
-`videos` (YouTube `id` + `title`; shown as click-to-play thumbnails) and `links`.
+Each project's frontmatter also takes `stats` (key numbers) and `gallery` (images; `alt` is the caption,
+`wide: true` spans the full width). `kind: side` plus a one-line `note` shows a project as a compact card
+under the main grid instead of in it (used for PixelScan WSI).
 
-### Updating the hero terrains from Terrain Engine
-
-The hero shows real add-on output. To regenerate it (e.g. after changing the add-on or picking other presets),
-with the add-on installed and enabled in Blender:
-
-```sh
-# 1. generate + export (and render Cycles shots) headless — does not touch any open Blender session
-"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b --python tools/terrain-engine/te_export.py -- C:/tmp/te_out 1024 1 ALPINE SWISS_ALPS ISLAND BADLANDS CANYON
-# 2. convert to web textures + src/data/terrain-presets.json
-node tools/terrain-engine/te_to_web.mjs . C:/tmp/te_out public/terrain src/data/terrain-presets.json ALPINE SWISS_ALPS ISLAND BADLANDS CANYON
-```
-
-Preset keys are the ones in the add-on's `presets.py`. The first preset in the list is the one shown on load.
+### Regenerating the Terrain Engine figures
 
 The technical figures on the Terrain Engine page (layer progression, erosion models, resolution test,
-data maps, before/after, cover) are regenerated the same way:
+data maps, before/after, cover) are built from the add-on's raw exports. With the add-on installed and
+enabled in Blender — this runs headless and does not touch any open Blender session:
 
 ```sh
+"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b --python tools/terrain-engine/te_export.py -- C:/tmp/te_out 1024 0 ALPINE
 "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b --python tools/terrain-engine/te_figures.py -- C:/tmp/te_fig
 node tools/terrain-engine/te_figures.mjs . C:/tmp/te_fig C:/tmp/te_out src/assets/projects/terrain-engine
 ```
