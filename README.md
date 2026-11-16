@@ -60,10 +60,9 @@ under the main grid instead of in it (used for PixelScan WSI).
 
 ### Regenerating the STRATA figures
 
-The technical figures on the STRATA page (layer progression, erosion models, resolution test, data maps,
-before/after, shaded relief) are built from the add-on's raw exports. With the add-on installed and enabled
-in Blender (its module is still named `Terrain_Engin`) — this runs headless and does not touch any open
-Blender session:
+The technical figures on the STRATA page (layer progression, erosion models) are built from the add-on's
+raw exports. With the add-on installed and enabled in Blender (its module is still named `Terrain_Engin`) —
+this runs headless and does not touch any open Blender session:
 
 ```sh
 "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b --python tools/strata/te_export.py -- C:/tmp/te_out 1024 0 ALPINE
@@ -71,8 +70,9 @@ Blender session:
 node tools/strata/te_figures.mjs . C:/tmp/te_fig C:/tmp/te_out C:/tmp/strata_figures
 ```
 
-The script writes `cover.webp` too; on the site that file is the STRATA logo render, so copy the figures
-you want into `src/assets/projects/strata/` (the script's own cover is `relief-drainage.webp` there).
+The script also writes resolution, data-map, before/after and shaded-relief figures plus its own
+`cover.webp`. Copy only the figures you want into `src/assets/projects/strata/`; don't overwrite the site's
+`cover.webp`, which is the STRATA logo render.
 
 ### Adding renders
 

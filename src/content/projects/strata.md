@@ -28,23 +28,11 @@ gallery:
   - { src: ../../assets/projects/strata/terraces.webp, alt: 'Terraced plateaus with fluted, rilled scarps' }
   - { src: ../../assets/projects/strata/snow-plateaus.webp, alt: 'Pale plateau tops ringed by steep, eroded rims' }
   - { src: ../../assets/projects/strata/rock-strata.webp, alt: 'Layered rock bands exposed along eroded slopes' }
-  - src: ../../assets/projects/strata/relief-drainage.webp
-    alt: 'Shaded relief of the Alpine preset at 2048², with contour lines and the drainage network from the flow map.'
-    wide: true
-  - src: ../../assets/projects/strata/progression.webp
-    alt: 'The Alpine stack, one layer at a time (1024²). Timings are incremental: the layer cache recomputes only from the newly enabled layer.'
-    wide: true
   - src: ../../assets/projects/strata/erosion-models.webp
     alt: 'One base terrain through each hydraulic model, with the resulting flow maps: droplets cut fine gullies, the pipe model carves dendritic channels, stream power builds long valley networks.'
     wide: true
-  - src: ../../assets/projects/strata/resolution.webp
-    alt: 'Resolution independence: the same stack at 256² to 2048² keeps its landforms while detail increases. Full-stack generation times on an RTX 3050.'
-    wide: true
-  - src: ../../assets/projects/strata/data-maps.webp
-    alt: 'Data maps computed on the GPU, used for masks, the color bake, export and Geometry Nodes attributes.'
-    wide: true
-  - src: ../../assets/projects/strata/before-after.webp
-    alt: 'Color bake before and after the simulation layers (top-down).'
+  - src: ../../assets/projects/strata/progression.webp
+    alt: 'The Alpine stack, one layer at a time (1024²). Timings are incremental: the layer cache recomputes only from the newly enabled layer.'
     wide: true
 ---
 
@@ -56,8 +44,8 @@ Layers can be masked by any data map (height, slope, flow, wear, curvature…), 
 only on high ground" or "rock where erosion wore the surface" come for free. The result is baked into a
 color map and a mesh with float attributes ready for Geometry Nodes scattering.
 
-Every figure on this page is generated from the add-on's own raw exports, produced headless in background
-Blender.
+The two technical figures in the gallery are generated from the add-on's own raw exports, produced headless
+in background Blender.
 
 ## Architecture
 
