@@ -21,13 +21,6 @@ export const site = {
   },
 };
 
-// Key numbers under the intro. Keep them true and checkable.
-export const proof = [
-  { value: '700+', label: 'add-on sales on Superhive' }, // iCrowds 400+ and iCars 300+
-  { value: '4', label: 'shipped products' }, // iCity, iCars, iCrowds, PixelScan WSI
-  { value: '34', label: 'GPU compute shaders in STRATA' },
-];
-
 export const socialLinks = [
   { label: 'LinkedIn', url: site.links.linkedin },
   { label: 'GitHub', url: site.links.github },

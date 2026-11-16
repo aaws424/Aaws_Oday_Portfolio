@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { proof, site } from '../data/site';
+import { site } from '../data/site';
 import { withBase } from '../lib/url';
 import { getProjects } from '../lib/projects';
 
@@ -28,16 +28,6 @@ const tiles = SHOWCASE.map((id) => projects.find((p) => p.id === id)).filter((p)
         <a class="btn btn-primary" href={withBase('/#work')}>View my work <span class="arrow" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href={`mailto:${site.email}`}>Email me</a>
       </div>
-      <dl class="proof">
-        {
-          proof.map((p) => (
-            <div>
-              <dt>{p.label}</dt>
-              <dd>{p.value}</dd>
-            </div>
-          ))
-        }
-      </dl>
     </div>
 
     <div class="mosaic" aria-label="Selected work">
@@ -135,39 +125,6 @@ const tiles = SHOWCASE.map((id) => projects.find((p) => p.id === id)).filter((p)
     margin-top: 1.9rem;
   }
 
-  .proof {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-    margin: 2.4rem 0 0;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--line);
-    max-width: 34rem;
-  }
-
-  .proof div {
-    display: flex;
-    flex-direction: column-reverse;
-    /* in column-reverse, flex-end is the top: numbers line up whatever the label length */
-    justify-content: flex-end;
-    gap: 0.3rem;
-  }
-
-  .proof dd {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: clamp(1.6rem, 3vw, 2.1rem);
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.03em;
-  }
-
-  .proof dt {
-    font-size: 0.82rem;
-    line-height: 1.4;
-    color: var(--text-dim);
-  }
-
   /* ---- work mosaic ---- */
 
   .mosaic {
@@ -212,15 +169,5 @@ const tiles = SHOWCASE.map((id) => projects.find((p) => p.id === id)).filter((p)
     font-size: 0.8rem;
     font-weight: 600;
     color: var(--text);
-  }
-
-  @media (max-width: 520px) {
-    .proof {
-      gap: 0.75rem;
-    }
-
-    .proof dt {
-      font-size: 0.76rem;
-    }
   }
 </style>
