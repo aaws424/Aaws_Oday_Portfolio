@@ -5,7 +5,7 @@ import { skills } from '../data/site';
 
 <section class="section" id="skills" aria-labelledby="skills-title">
   <div class="container">
-    <SectionHeading index="04" label="Toolkit" title="Languages, software and libraries" id="skills-title" />
+    <SectionHeading label="Skills" title="Languages, software and libraries" id="skills-title" />
     <div class="groups">
       {
         skills.map((group) => (
@@ -26,32 +26,29 @@ import { skills } from '../data/site';
 <style>
   .groups {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 1rem;
   }
 
   .group {
     display: grid;
-    gap: 1.1rem;
+    gap: 0.9rem;
     align-content: start;
-    padding: 1.6rem;
+    padding: 1.4rem;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--bg-elev);
   }
 
   h3 {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-dim);
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
   }
 
   .chip {
-    font-size: 0.8rem;
+    font-size: 0.85rem;
+    line-height: 1.3;
+    white-space: normal;
     color: var(--text);
-    border-color: var(--line-strong);
   }
 </style>

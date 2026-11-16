@@ -23,29 +23,33 @@ const resolve = (url: string) => (url.startsWith('/') ? withBase(url) : url);
 
 <Base title={data.title} description={data.summary}>
   <article>
-    <header class="container head">
-      <a class="back" href={withBase('/#work')}><span aria-hidden="true">←</span> All work</a>
-      <p class="eyebrow">{data.period} · {data.role}</p>
-      <h1>{data.title}</h1>
-      <p class="lede">{data.summary}</p>
-      <ul class="chips">
-        {data.tags.map((tag) => <li class="chip">{tag}</li>)}
-      </ul>
-      {
-        data.links && (
-          <div class="links">
-            {data.links.map((link, i) => (
-              <a
-                class:list={['btn', i === 0 ? 'btn-primary' : 'btn-ghost']}
-                href={resolve(link.url)}
-                {...(link.url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-              >
-                {link.label} <span class="arrow" aria-hidden="true">→</span>
-              </a>
-            ))}
-          </div>
-        )
-      }
+    <header class="head">
+      <div class="container">
+        <a class="back" href={withBase('/#work')}><span aria-hidden="true">←</span> All work</a>
+        <p class="eyebrow">{data.kind === 'side' ? data.note ?? 'Side project' : 'Case study'}</p>
+        <h1>{data.title}</h1>
+        <p class="lede">{data.summary}</p>
+        <dl class="meta">
+          <div><dt>Role</dt><dd>{data.role}</dd></div>
+          <div><dt>Year</dt><dd>{data.period}</dd></div>
+          <div class="stack"><dt>Stack</dt><dd>{data.tags.join(' · ')}</dd></div>
+        </dl>
+        {
+          data.links && (
+            <div class="links">
+              {data.links.map((link, i) => (
+                <a
+                  class:list={['btn', i === 0 ? 'btn-primary' : 'btn-ghost']}
+                  href={resolve(link.url)}
+                  {...(link.url.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >
+                  {link.label} <span class="arrow" aria-hidden="true">{link.url.startsWith('http') ? '↗' : '→'}</span>
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </div>
     </header>
 
     <div class="container">
@@ -55,8 +59,8 @@ const resolve = (url: string) => (url.startsWith('/') ? withBase(url) : url);
             <Image
               src={data.cover}
               alt={data.coverAlt ?? data.title}
-              widths={[800, 1200, 1800]}
-              sizes="(min-width: 1200px) 1120px, 100vw"
+              widths={[800, 1200, 1800, 2200]}
+              sizes="(min-width: 1200px) 1100px, 100vw"
               loading="eager"
             />
           ) : (
@@ -78,24 +82,15 @@ const resolve = (url: string) => (url.startsWith('/') ? withBase(url) : url);
         )
       }
 
-      <div class="layout">
-        <aside class="facts">
-          <dl>
-            <div><dt>Role</dt><dd>{data.role}</dd></div>
-            <div><dt>When</dt><dd>{data.period}</dd></div>
-            <div><dt>Stack</dt><dd>{data.tags.join(', ')}</dd></div>
-          </dl>
-        </aside>
-
-        <div class="content">
-          <h2>Highlights</h2>
-          <ul class="highlights">
+      <div class="reading">
+        <section class="built" aria-labelledby="built-title">
+          <h2 id="built-title">What I built</h2>
+          <ul>
             {data.highlights.map((item) => <li>{item}</li>)}
           </ul>
-          <div class="prose">
-            <Content />
-          </div>
-
+        </section>
+        <div class="prose">
+          <Content />
         </div>
       </div>
 
@@ -111,7 +106,7 @@ const resolve = (url: string) => (url.startsWith('/') ? withBase(url) : url);
                       src={item.src}
                       alt={item.alt}
                       widths={item.wide ? [800, 1400, 2000] : [600, 1000, 1400]}
-                      sizes={item.wide ? '(min-width: 1200px) 1120px, 100vw' : '(min-width: 1200px) 560px, (min-width: 700px) 50vw, 100vw'}
+                      sizes={item.wide ? '(min-width: 1200px) 1100px, 100vw' : '(min-width: 1200px) 545px, (min-width: 700px) 50vw, 100vw'}
                     />
                   </a>
                   <figcaption>{item.alt}</figcaption>
@@ -136,28 +131,43 @@ const resolve = (url: string) => (url.startsWith('/') ? withBase(url) : url);
       }
     </div>
 
-    <nav class="container next" aria-label="Next project">
-      <a href={withBase(`/projects/${next.id}/`)}>
-        <span class="eyebrow">Next project</span>
-        <span class="next-title">{next.data.title} <span aria-hidden="true">→</span></span>
-      </a>
+    <nav class="next-band" aria-label="Next project">
+      <div class="container">
+        <a class="next" href={withBase(`/projects/${next.id}/`)}>
+          <div class="next-thumb">
+            {
+              next.data.cover ? (
+                <Image src={next.data.cover} alt="" widths={[320, 640]} sizes="240px" />
+              ) : (
+                <ProjectArt seed={next.id} />
+              )
+            }
+          </div>
+          <div>
+            <span class="eyebrow">Next project</span>
+            <span class="next-title">{next.data.title} <span aria-hidden="true">→</span></span>
+            <span class="next-summary">{next.data.summary}</span>
+          </div>
+        </a>
+      </div>
     </nav>
   </article>
 </Base>
 
 <style>
+  /* ---- header ---- */
+
   .head {
-    padding-top: calc(var(--header-h) + clamp(2.5rem, 7vw, 5rem));
-    padding-bottom: clamp(2rem, 5vw, 3.5rem);
-    display: grid;
-    gap: 1.25rem;
-    justify-items: start;
+    padding-top: calc(var(--header-h) + clamp(2rem, 5vw, 3.5rem));
+    padding-bottom: clamp(2rem, 4vw, 2.75rem);
   }
 
   .back {
-    font-size: 0.9rem;
-    color: var(--text-muted);
+    display: inline-block;
     margin-bottom: 1.5rem;
+    font-size: 0.93rem;
+    font-weight: 500;
+    color: var(--text-muted);
   }
 
   .back:hover {
@@ -165,31 +175,57 @@ const resolve = (url: string) => (url.startsWith('/') ? withBase(url) : url);
   }
 
   h1 {
-    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    margin-top: 0.6rem;
+    font-size: clamp(2.6rem, 6.5vw, 4.5rem);
     letter-spacing: -0.04em;
-    line-height: 0.98;
+    line-height: 1;
   }
 
   .lede {
-    max-width: 760px;
-    font-size: clamp(1.1rem, 2vw, 1.3rem);
+    margin-top: 1.1rem;
+    max-width: 46rem;
+    font-size: clamp(1.1rem, 1.7vw, 1.25rem);
+    line-height: 1.6;
     color: var(--text-muted);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2.5rem;
+    margin: 1.75rem 0 0;
+    padding: 1rem 0;
+    border-block: 1px solid var(--line);
+  }
+
+  .meta dt {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-dim);
+  }
+
+  .meta dd {
+    margin: 0.15rem 0 0;
+    font-size: 0.97rem;
+    color: var(--text);
   }
 
   .links {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin-top: 0.5rem;
+    margin-top: 1.5rem;
   }
+
+  /* ---- cover + stats ---- */
 
   .cover {
     margin: 0;
-    aspect-ratio: 16 / 8;
-    border: 1px solid var(--line);
+    aspect-ratio: 2 / 1;
     border-radius: var(--radius);
     overflow: hidden;
     background: #ebe8e1;
+    box-shadow: var(--shadow-md);
   }
 
   .cover :global(img),
@@ -201,9 +237,9 @@ const resolve = (url: string) => (url.startsWith('/') ? withBase(url) : url);
 
   .stats {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
     gap: 1px;
-    margin: 1.25rem 0 0;
+    margin: 1rem 0 0;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--line);
@@ -213,103 +249,97 @@ const resolve = (url: string) => (url.startsWith('/') ? withBase(url) : url);
   .stats div {
     display: flex;
     flex-direction: column-reverse;
-    gap: 0.25rem;
-    padding: 1.4rem 1.5rem;
-    background: var(--bg);
+    justify-content: flex-end;
+    gap: 0.35rem;
+    padding: 1.25rem 1.4rem;
+    background: var(--bg-elev);
   }
 
   .stats dd {
     margin: 0;
     font-family: var(--font-display);
-    font-size: 2.4rem;
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
     font-weight: 600;
     line-height: 1;
-    color: var(--text);
+    letter-spacing: -0.03em;
   }
 
   .stats dt {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    font-size: 0.85rem;
     color: var(--text-dim);
   }
 
-  .layout {
-    display: grid;
-    gap: 2.5rem 4rem;
-    padding-block: clamp(3rem, 7vw, 5rem);
-  }
+  /* ---- reading column ---- */
 
-  @media (min-width: 900px) {
-    .layout {
-      grid-template-columns: 260px 1fr;
-    }
-
-    .facts {
-      position: sticky;
-      top: calc(var(--header-h) + 2rem);
-      align-self: start;
-    }
-  }
-
-  .facts dl {
-    display: grid;
-    gap: 1.25rem;
-    margin: 0;
-  }
-
-  .facts dt {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--text-dim);
-  }
-
-  .facts dd {
-    margin: 0.3rem 0 0;
-    color: var(--text-muted);
-    font-size: 0.95rem;
-  }
-
-  .content {
+  .reading {
     max-width: 760px;
+    padding-block: clamp(2.5rem, 6vw, 4rem);
   }
 
-  .content h2,
-  .prose :global(h2) {
-    font-size: 1.6rem;
-    margin-bottom: 1.25rem;
+  .built {
+    padding: clamp(1.4rem, 3vw, 1.9rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--bg-elev);
   }
 
-  .highlights {
+  .built h2 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .built ul {
     display: grid;
-    gap: 0.9rem;
+    gap: 0.8rem;
     list-style: none;
   }
 
-  .highlights li {
+  .built li {
     position: relative;
-    padding-left: 1.4rem;
+    padding-left: 1.6rem;
     color: var(--text-muted);
   }
 
-  .highlights li::before {
+  .built li::before {
     content: '';
     position: absolute;
-    left: 0;
-    top: 0.72em;
-    width: 8px;
-    height: 1px;
+    left: 0.15rem;
+    top: 0.62em;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
     background: var(--accent);
   }
 
+  .built li :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+  }
+
+  .prose {
+    margin-top: clamp(2rem, 4vw, 2.75rem);
+    color: var(--text-muted);
+  }
+
   .prose :global(h2) {
-    margin-top: 3rem;
+    margin: 2.75rem 0 0.9rem;
+    font-size: clamp(1.5rem, 2.6vw, 1.85rem);
+    color: var(--text);
+  }
+
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+
+  .prose :global(h3) {
+    margin: 2rem 0 0.6rem;
+    font-size: 1.2rem;
+    color: var(--text);
   }
 
   .prose :global(p) {
-    color: var(--text-muted);
     margin-bottom: 1.1rem;
+    line-height: 1.75;
   }
 
   .prose :global(strong) {
@@ -317,14 +347,16 @@ const resolve = (url: string) => (url.startsWith('/') ? withBase(url) : url);
     font-weight: 600;
   }
 
-  .prose :global(code),
-  .highlights :global(code) {
-    font-family: var(--font-mono);
-    font-size: 0.85em;
-    padding: 0.1em 0.35em;
-    border-radius: 5px;
-    background: var(--surface);
-    border: 1px solid var(--line);
+  .prose :global(ul),
+  .prose :global(ol) {
+    display: grid;
+    gap: 0.5rem;
+    margin: 0 0 1.25rem;
+    padding-left: 1.25rem;
+  }
+
+  .prose :global(li::marker) {
+    color: var(--accent);
   }
 
   .prose :global(a) {
@@ -333,19 +365,71 @@ const resolve = (url: string) => (url.startsWith('/') ? withBase(url) : url);
     text-underline-offset: 3px;
   }
 
+  .prose :global(code) {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    padding: 0.1em 0.35em;
+    border-radius: 5px;
+    background: var(--surface-2);
+  }
+
+  .prose :global(pre) {
+    margin: 0 0 1.5rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--bg-elev) !important;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    overflow-x: auto;
+  }
+
+  .prose :global(pre code) {
+    padding: 0;
+    background: none;
+  }
+
+  .prose :global(table) {
+    width: 100%;
+    margin: 0.5rem 0 1.5rem;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
+
+  .prose :global(th),
+  .prose :global(td) {
+    padding: 0.6rem 0.75rem;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .prose :global(th) {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-dim);
+  }
+
+  .prose :global(td) {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- gallery + videos ---- */
+
   .media {
-    padding-bottom: clamp(3rem, 7vw, 5rem);
+    padding-bottom: clamp(3rem, 6vw, 4.5rem);
   }
 
   .media h2 {
-    font-size: 1.6rem;
-    margin-bottom: 1.5rem;
+    font-size: clamp(1.5rem, 2.6vw, 1.85rem);
+    margin-bottom: 1.25rem;
   }
 
   .gallery,
   .videos {
     display: grid;
     gap: 1.75rem 1.25rem;
+    align-items: start;
   }
 
   @media (min-width: 700px) {
@@ -357,10 +441,6 @@ const resolve = (url: string) => (url.startsWith('/') ? withBase(url) : url);
     .gallery figure.wide {
       grid-column: 1 / -1;
     }
-  }
-
-  .gallery {
-    align-items: start;
   }
 
   .gallery figure {
@@ -387,89 +467,71 @@ const resolve = (url: string) => (url.startsWith('/') ? withBase(url) : url);
 
   .gallery figcaption {
     margin-top: 0.55rem;
-    font-size: 0.88rem;
-    color: var(--text-muted);
-  }
-
-  .prose :global(table) {
-    width: 100%;
-    margin: 0.5rem 0 1.5rem;
-    border-collapse: collapse;
     font-size: 0.9rem;
-  }
-
-  .prose :global(th),
-  .prose :global(td) {
-    padding: 0.55rem 0.75rem;
-    border-bottom: 1px solid var(--line);
-    text-align: left;
-  }
-
-  .prose :global(th) {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text-dim);
-  }
-
-  .prose :global(td) {
     color: var(--text-muted);
-    font-variant-numeric: tabular-nums;
   }
 
-  .prose :global(ul),
-  .prose :global(ol) {
-    margin: 0 0 1.25rem;
-    padding-left: 1.2rem;
-    color: var(--text-muted);
-    display: grid;
-    gap: 0.45rem;
-  }
+  /* ---- next project ---- */
 
-  .prose :global(h3) {
-    font-size: 1.15rem;
-    margin: 2rem 0 0.75rem;
-  }
-
-  .prose :global(pre) {
-    margin: 0 0 1.5rem;
-    padding: 1rem 1.2rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-sm);
-    background: #fbfaf7 !important;
-    font-size: 0.8rem;
-    line-height: 1.6;
-    overflow-x: auto;
-  }
-
-  .prose :global(pre code) {
-    padding: 0;
-    border: 0;
-    background: none;
-  }
-
-  .next {
-    padding-bottom: clamp(4rem, 9vw, 7rem);
-  }
-
-  .next a {
-    display: grid;
-    gap: 0.75rem;
-    padding: 2.5rem 0 0;
+  .next-band {
+    padding-block: clamp(2.5rem, 5vw, 3.5rem);
+    background: var(--bg-elev);
     border-top: 1px solid var(--line);
   }
 
+  .next {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    align-items: center;
+  }
+
+  @media (min-width: 640px) {
+    .next {
+      grid-template-columns: 240px 1fr;
+      gap: 1.75rem;
+    }
+  }
+
+  .next-thumb {
+    aspect-ratio: 16 / 10;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: #ebe8e1;
+  }
+
+  .next-thumb :global(img),
+  .next-thumb :global(svg) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s var(--ease);
+  }
+
+  .next:hover .next-thumb :global(img) {
+    transform: scale(1.04);
+  }
+
   .next-title {
+    display: block;
+    margin-top: 0.3rem;
     font-family: var(--font-display);
-    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-size: clamp(1.7rem, 3.5vw, 2.4rem);
     font-weight: 600;
     letter-spacing: -0.03em;
+    line-height: 1.1;
     transition: color 0.2s var(--ease);
   }
 
-  .next a:hover .next-title {
+  .next:hover .next-title {
     color: var(--accent-text);
+  }
+
+  .next-summary {
+    display: block;
+    margin-top: 0.5rem;
+    max-width: 40rem;
+    color: var(--text-muted);
+    font-size: 0.97rem;
   }
 </style>

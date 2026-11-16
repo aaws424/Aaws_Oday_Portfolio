@@ -6,8 +6,8 @@ import Logo from './Logo.astro';
 const nav = [
   { label: 'Work', href: withBase('/#work') },
   { label: 'Experience', href: withBase('/#experience'), wideOnly: true },
+  { label: 'About', href: withBase('/#about'), wideOnly: true },
   { label: 'Skills', href: withBase('/#skills'), wideOnly: true },
-  { label: 'Contact', href: withBase('/#contact') },
 ];
 ---
 
@@ -27,6 +27,7 @@ const nav = [
           ))
         }
       </ul>
+      <a class="btn btn-primary btn-sm" href={withBase('/#contact')}>Contact</a>
     </nav>
   </div>
 </header>
@@ -53,7 +54,7 @@ const nav = [
   }
 
   .site-header.is-scrolled {
-    background: rgba(245, 244, 240, 0.82);
+    background: rgba(246, 245, 241, 0.85);
     border-bottom-color: var(--line);
     backdrop-filter: blur(14px) saturate(1.2);
   }
@@ -72,29 +73,36 @@ const nav = [
     gap: 0.65rem;
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: 1.05rem;
+    font-size: 1.08rem;
     letter-spacing: -0.01em;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.5rem, 2vw, 1.5rem);
   }
 
   ul {
     display: flex;
-    gap: clamp(0.25rem, 2vw, 1.5rem);
+    gap: clamp(0.1rem, 1.2vw, 0.75rem);
     list-style: none;
   }
 
-  nav a {
+  ul a {
     display: inline-block;
     padding: 0.5rem 0.6rem;
-    font-size: 0.92rem;
+    font-size: 0.95rem;
+    font-weight: 500;
     color: var(--text-muted);
     transition: color 0.2s var(--ease);
   }
 
-  nav a:hover {
+  ul a:hover {
     color: var(--text);
   }
 
-  @media (max-width: 640px) {
+  @media (max-width: 760px) {
     .wide-only {
       display: none;
     }

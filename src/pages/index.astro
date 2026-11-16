@@ -17,15 +17,14 @@ const sideProjects = projects.filter((p) => p.data.kind === 'side');
 
 <Base>
   <Hero />
-  <About />
 
-  <section class="section" id="work" aria-labelledby="work-title">
+  <section class="section section--alt" id="work" aria-labelledby="work-title">
     <div class="container">
-      <SectionHeading index="02" label="Work" title="Selected projects" id="work-title">
-        <p>Add-ons, simulation systems and native tools — from GPU terrain erosion to procedural cities, crowds and traffic.</p>
+      <SectionHeading label="Selected work" title="Tools and systems I've built" id="work-title">
+        <p>Blender add-ons, simulation systems and native tools — from GPU terrain erosion to procedural cities, crowds and traffic.</p>
       </SectionHeading>
       <div class="work-grid">
-        {mainProjects.map((project, i) => <ProjectCard project={project} index={i + 1} />)}
+        {mainProjects.map((project) => <ProjectCard project={project} />)}
       </div>
       {
         sideProjects.length > 0 && (
@@ -41,6 +40,7 @@ const sideProjects = projects.filter((p) => p.data.kind === 'side');
   </section>
 
   <Experience />
+  <About />
   <Skills />
   <Contact />
 </Base>
@@ -51,7 +51,7 @@ const sideProjects = projects.filter((p) => p.data.kind === 'side');
     gap: 1.25rem;
   }
 
-  @media (min-width: 900px) {
+  @media (min-width: 860px) {
     .work-grid {
       grid-template-columns: repeat(2, 1fr);
     }
@@ -59,7 +59,7 @@ const sideProjects = projects.filter((p) => p.data.kind === 'side');
 
   .side-projects {
     display: grid;
-    gap: 1rem;
-    margin-top: clamp(2.5rem, 6vw, 4rem);
+    gap: 0.9rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
   }
 </style>

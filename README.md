@@ -17,8 +17,10 @@ The dev site lives at `http://localhost:4321/Aaws_Oday_Portfolio/`.
 
 | What | File |
 |---|---|
-| Name, email, location, social links (empty `''` hides a link) | `src/data/site.ts` |
-| Focus areas, experience, skills | `src/data/site.ts` |
+| Name, tagline, intro, email, location, social links (empty `''` hides a link) | `src/data/site.ts` |
+| "Open to …" pill at the top (`availability`; `''` hides it) and the proof numbers under the intro | `src/data/site.ts` |
+| Focus areas, experience, education, skills | `src/data/site.ts` |
+| Projects shown in the hero mosaic | `SHOWCASE` at the top of `src/components/Hero.astro` |
 | Projects (one Markdown file each) | `src/content/projects/*.md` |
 | Hero text | `src/components/Hero.astro` |
 | About text | `src/components/About.astro` |

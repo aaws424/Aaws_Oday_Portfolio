@@ -1,31 +1,37 @@
 :root {
-  --bg: #f5f4f0;
+  /* colour */
+  --bg: #f6f5f1;
   --bg-elev: #ffffff;
   --surface: #ffffff;
-  --surface-hover: #fbfaf7;
+  --surface-2: #efede7;
   --line: #e4e1da;
-  --line-strong: #d3cfc6;
+  --line-strong: #d2cec5;
   --text: #15171a;
-  --text-muted: #4d535b;
-  --text-dim: #7d838b;
+  --text-muted: #474d55;
+  --text-dim: #737a83;
   --accent: #e4570f;
   /* darker orange for text on light backgrounds (WCAG AA) */
   --accent-text: #b4430b;
-  --accent-ink: #ffffff;
-  --accent-soft: rgba(228, 87, 15, 0.08);
+  --accent-soft: rgba(228, 87, 15, 0.09);
   --ink: #15171a;
+  --ink-2: #23262b;
+
   --shadow-sm: 0 1px 2px rgba(21, 23, 26, 0.04), 0 2px 8px rgba(21, 23, 26, 0.04);
   --shadow-md: 0 2px 4px rgba(21, 23, 26, 0.04), 0 12px 32px rgba(21, 23, 26, 0.08);
+  --shadow-lg: 0 4px 8px rgba(21, 23, 26, 0.05), 0 24px 60px rgba(21, 23, 26, 0.12);
 
+  /* type */
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', monospace;
 
-  --radius: 16px;
-  --radius-sm: 10px;
-  --container: 1200px;
-  --gutter: clamp(16px, 4vw, 40px);
-  --header-h: 68px;
+  /* layout */
+  --radius: 18px;
+  --radius-sm: 12px;
+  --container: 1180px;
+  --measure: 68ch;
+  --gutter: clamp(18px, 4vw, 40px);
+  --header-h: 72px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   color-scheme: light;
@@ -39,7 +45,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 16px);
+  scroll-padding-top: calc(var(--header-h) + 12px);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -61,7 +67,7 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
-  line-height: 1.65;
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -92,8 +98,8 @@ h4 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -102,7 +108,8 @@ p {
   text-wrap: pretty;
 }
 
-ul {
+ul,
+ol {
   margin: 0;
   padding: 0;
 }
@@ -133,18 +140,21 @@ button {
 }
 
 .section {
-  padding-block: clamp(64px, 8vw, 108px);
-  border-top: 1px solid var(--line);
+  padding-block: clamp(64px, 8vw, 104px);
+}
+
+/* alternate band: white background, separated by hairlines */
+.section--alt {
+  background: var(--bg-elev);
+  border-block: 1px solid var(--line);
 }
 
 /* ---------- type helpers ---------- */
 
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   color: var(--accent-text);
 }
 
@@ -161,12 +171,13 @@ button {
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.55rem;
-  min-height: 46px;
-  padding: 0 1.25rem;
+  min-height: 48px;
+  padding: 0 1.35rem;
   border-radius: 999px;
   border: 1px solid transparent;
-  font-size: 0.95rem;
+  font-size: 0.97rem;
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
@@ -182,6 +193,12 @@ button {
   transform: translateY(1px);
 }
 
+.btn-sm {
+  min-height: 40px;
+  padding: 0 1.05rem;
+  font-size: 0.9rem;
+}
+
 .btn-primary {
   background: var(--ink);
   color: #ffffff;
@@ -191,11 +208,19 @@ button {
   background: var(--accent);
 }
 
+.btn-accent {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.btn-accent:hover {
+  background: var(--accent-text);
+}
+
 .btn-ghost {
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.75);
   border-color: var(--line-strong);
   color: var(--text);
-  backdrop-filter: blur(8px);
 }
 
 .btn-ghost:hover {
@@ -216,17 +241,17 @@ button {
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
+  gap: 0.4rem;
   list-style: none;
 }
 
 .chip {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
+  font-weight: 500;
   line-height: 1;
-  padding: 0.45rem 0.65rem;
-  border: 1px solid var(--line-strong);
+  padding: 0.42rem 0.7rem;
   border-radius: 999px;
+  background: var(--surface-2);
   color: var(--text-muted);
   white-space: nowrap;
 }
@@ -241,7 +266,7 @@ button {
   padding: 0.6rem 1rem;
   border-radius: var(--radius-sm);
   background: var(--accent);
-  color: var(--accent-ink);
+  color: #ffffff;
   font-weight: 600;
 }
 

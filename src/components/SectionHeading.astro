@@ -1,15 +1,14 @@
 ---
 interface Props {
-  index: string;
   label: string;
   title: string;
   id?: string;
 }
-const { index, label, title, id } = Astro.props;
+const { label, title, id } = Astro.props;
 ---
 
 <header class="section-heading">
-  <p class="eyebrow"><span class="idx">{index}</span> / {label}</p>
+  <p class="eyebrow">{label}</p>
   <h2 id={id}>{title}</h2>
   <slot />
 </header>
@@ -17,22 +16,18 @@ const { index, label, title, id } = Astro.props;
 <style>
   .section-heading {
     display: grid;
-    gap: 1rem;
-    margin-bottom: clamp(2.5rem, 6vw, 4rem);
-    max-width: 760px;
-  }
-
-  .idx {
-    color: var(--text-dim);
+    gap: 0.75rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+    max-width: 720px;
   }
 
   h2 {
-    font-size: clamp(2.1rem, 5vw, 3.4rem);
+    font-size: clamp(2rem, 4vw, 2.75rem);
   }
 
   .section-heading :global(p:not(.eyebrow)) {
     color: var(--text-muted);
-    font-size: 1.1rem;
-    max-width: 620px;
+    font-size: 1.08rem;
+    max-width: 600px;
   }
 </style>

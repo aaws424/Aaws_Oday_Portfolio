@@ -5,6 +5,11 @@ export const site = {
   role: 'Technical 3D Artist',
   description:
     'Aaws Oday — Technical 3D Artist and tools developer. Procedural generation, simulation, Blender Python add-ons, Geometry Nodes, GPU compute shaders and C++ geometry processing.',
+  tagline: 'Technical 3D artist who writes the tools.',
+  intro:
+    'I build procedural systems and production tools for Blender — Python add-ons, GPU compute shaders and C++ geometry backends that take the repetitive work out of 3D production.',
+  // Shown as a pill at the top of the page. Set to '' to hide it.
+  availability: 'Open to Technical Artist roles',
   email: 'aawsoday@gmail.com',
   location: 'Baghdad, Iraq',
   // Leave a link as '' to hide it everywhere on the site.
@@ -15,6 +20,13 @@ export const site = {
     artstation: '',
   },
 };
+
+// Key numbers under the intro. Keep them true and checkable.
+export const proof = [
+  { value: '700+', label: 'add-on sales on Superhive' }, // iCrowds 400+ and iCars 300+
+  { value: '4', label: 'shipped products' }, // iCity, iCars, iCrowds, PixelScan WSI
+  { value: '34', label: 'GPU compute shaders in STRATA' },
+];
 
 export const socialLinks = [
   { label: 'LinkedIn', url: site.links.linkedin },
@@ -62,6 +74,9 @@ export const experience = [
     link: site.links.youtube ? { label: 'Watch the tutorials', url: site.links.youtube } : undefined,
   },
 ];
+
+// Set to [] to hide the education line under Experience.
+export const education = [{ degree: 'Bachelor of Veterinary Medicine and Surgery (BVMS)', year: '2024' }];
 
 export const skills = [
   { group: 'Programming & Shaders', items: ['Python', 'C++', 'GLSL', 'GDScript'] },

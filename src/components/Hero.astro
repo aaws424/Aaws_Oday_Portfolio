@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { site } from '../data/site';
+import { proof, site } from '../data/site';
 import { withBase } from '../lib/url';
 import { getProjects } from '../lib/projects';
 
@@ -13,21 +13,31 @@ const tiles = SHOWCASE.map((id) => projects.find((p) => p.id === id)).filter((p)
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="container layout">
     <div class="copy">
-      <p class="eyebrow">{site.role} · Tools Developer</p>
+      {
+        site.availability && (
+          <p class="status">
+            <span class="dot" aria-hidden="true" />
+            {site.availability}
+          </p>
+        )
+      }
       <h1 id="hero-title">{site.name}</h1>
-      <p class="lede">
-        I build procedural systems and production tools — Blender add-ons in Python, GPU compute shaders and C++
-        geometry backends that take the repetitive work out of 3D production.
-      </p>
+      <p class="tagline">{site.tagline}</p>
+      <p class="intro">{site.intro}</p>
       <div class="actions">
-        <a class="btn btn-primary" href={withBase('/#work')}>View work <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href={withBase('/#contact')}>Get in touch</a>
+        <a class="btn btn-primary" href={withBase('/#work')}>View my work <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href={`mailto:${site.email}`}>Email me</a>
       </div>
-      <ul class="facts">
-        <li>{site.role} at Parametra</li>
-        <li>Blender · Python · GLSL · C++</li>
-        <li>Based in {site.location}</li>
-      </ul>
+      <dl class="proof">
+        {
+          proof.map((p) => (
+            <div>
+              <dt>{p.label}</dt>
+              <dd>{p.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
 
     <div class="mosaic" aria-label="Selected work">
@@ -38,7 +48,7 @@ const tiles = SHOWCASE.map((id) => projects.find((p) => p.id === id)).filter((p)
               src={p!.data.cover!}
               alt={p!.data.coverAlt ?? p!.data.title}
               widths={i === 0 ? [600, 900, 1200] : [320, 480, 640]}
-              sizes={i === 0 ? '(min-width: 1000px) 580px, 100vw' : '(min-width: 1000px) 285px, 50vw'}
+              sizes={i === 0 ? '(min-width: 1000px) 560px, 100vw' : '(min-width: 1000px) 275px, 50vw'}
               loading="eager"
             />
             <span class="label">{p!.data.title}</span>
@@ -51,7 +61,7 @@ const tiles = SHOWCASE.map((id) => projects.find((p) => p.id === id)).filter((p)
 
 <style>
   .hero {
-    padding-top: calc(var(--header-h) + clamp(2.5rem, 6vw, 4.5rem));
+    padding-top: calc(var(--header-h) + clamp(2rem, 5vw, 3.75rem));
     padding-bottom: clamp(3rem, 6vw, 4.5rem);
     background:
       radial-gradient(50% 70% at 85% 0%, rgba(228, 87, 15, 0.07), transparent 70%),
@@ -67,22 +77,54 @@ const tiles = SHOWCASE.map((id) => projects.find((p) => p.id === id)).filter((p)
 
   @media (min-width: 1000px) {
     .layout {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
       gap: clamp(3rem, 5vw, 4.5rem);
     }
   }
 
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.4rem 0.85rem 0.4rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #1f9d55;
+    box-shadow: 0 0 0 3px rgba(31, 157, 85, 0.18);
+  }
+
   h1 {
-    margin-top: 1rem;
-    font-size: clamp(3rem, 7vw, 5.6rem);
+    margin-top: 1.4rem;
+    font-size: clamp(3rem, 6.6vw, 5.25rem);
     letter-spacing: -0.045em;
     line-height: 0.95;
   }
 
-  .lede {
-    margin-top: 1.4rem;
+  .tagline {
+    margin-top: 0.9rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    color: var(--text);
+  }
+
+  .intro {
+    margin-top: 1rem;
     max-width: 34rem;
-    font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+    font-size: 1.08rem;
     color: var(--text-muted);
   }
 
@@ -90,32 +132,40 @@ const tiles = SHOWCASE.map((id) => projects.find((p) => p.id === id)).filter((p)
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin-top: 2rem;
+    margin-top: 1.9rem;
   }
 
-  .facts {
+  .proof {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 2.4rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    max-width: 34rem;
+  }
+
+  .proof div {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.4rem;
-    margin-top: 2.25rem;
-    list-style: none;
-    font-family: var(--font-mono);
-    font-size: 0.76rem;
+    flex-direction: column-reverse;
+    /* in column-reverse, flex-end is the top: numbers line up whatever the label length */
+    justify-content: flex-end;
+    gap: 0.3rem;
+  }
+
+  .proof dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .proof dt {
+    font-size: 0.82rem;
+    line-height: 1.4;
     color: var(--text-dim);
-  }
-
-  .facts li {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-  }
-
-  .facts li::before {
-    content: '';
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--accent);
   }
 
   /* ---- work mosaic ---- */
@@ -156,16 +206,21 @@ const tiles = SHOWCASE.map((id) => projects.find((p) => p.id === id)).filter((p)
     position: absolute;
     left: 0.75rem;
     bottom: 0.75rem;
-    padding: 0.35rem 0.7rem;
+    padding: 0.35rem 0.75rem;
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.92);
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     font-weight: 600;
     color: var(--text);
-    transition: background-color 0.2s var(--ease);
   }
 
-  .tile:hover .label {
-    background: #ffffff;
+  @media (max-width: 520px) {
+    .proof {
+      gap: 0.75rem;
+    }
+
+    .proof dt {
+      font-size: 0.76rem;
+    }
   }
 </style>

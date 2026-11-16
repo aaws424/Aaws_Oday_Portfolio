@@ -1,5 +1,6 @@
 ---
-import { site, socialLinks } from '../data/site';
+import { site } from '../data/site';
+import { withBase } from '../lib/url';
 
 const year = new Date().getFullYear();
 ---
@@ -7,27 +8,22 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="container row">
     <p>© {year} {site.name}</p>
-    <ul>
-      {
-        socialLinks.map((link) => (
-          <li>
-            <a href={link.url} target="_blank" rel="noopener noreferrer">
-              {link.label}
-            </a>
-          </li>
-        ))
-      }
-    </ul>
-    <p class="built">Built with Astro</p>
+    <nav aria-label="Footer">
+      <a href={withBase('/#work')}>Work</a>
+      <a href={withBase('/#experience')}>Experience</a>
+      <a href={withBase('/#about')}>About</a>
+      <a href={`mailto:${site.email}`}>Email</a>
+    </nav>
   </div>
 </footer>
 
 <style>
   .site-footer {
-    border-top: 1px solid var(--line);
-    padding-block: 2rem;
-    font-size: 0.85rem;
-    color: var(--text-dim);
+    padding-block: 1.75rem;
+    background: var(--ink);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.55);
   }
 
   .row {
@@ -38,18 +34,13 @@ const year = new Date().getFullYear();
     gap: 1rem 2rem;
   }
 
-  ul {
+  nav {
     display: flex;
-    gap: 1.25rem;
-    list-style: none;
+    flex-wrap: wrap;
+    gap: 1.5rem;
   }
 
   a:hover {
-    color: var(--text);
-  }
-
-  .built {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
+    color: #ffffff;
   }
 </style>

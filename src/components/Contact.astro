@@ -2,90 +2,85 @@
 import { site, socialLinks } from '../data/site';
 ---
 
-<section class="section contact" id="contact" aria-labelledby="contact-title">
-  <div class="container">
-    <p class="eyebrow"><span class="idx">05</span> / Contact</p>
-    <h2 id="contact-title">Got a pipeline problem<br /> or a procedural idea?</h2>
-    <a class="email" href={`mailto:${site.email}`}>
-      {site.email} <span class="arrow" aria-hidden="true">↗</span>
-    </a>
-    <div class="row">
-      <ul class="links">
-        {
-          socialLinks.map((link) => (
-            <li>
-              <a class="btn btn-ghost" href={link.url} target="_blank" rel="noopener noreferrer">
-                {link.label} <span aria-hidden="true">↗</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="location mono">Based in {site.location}</p>
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="container inner">
+    <p class="eyebrow">Contact</p>
+    <h2 id="contact-title">Let's build tools that make artists faster.</h2>
+    <p class="lede">
+      {site.availability && "I'm open to technical artist roles and tool-development work. "}
+      Email is the quickest way to reach me.
+    </p>
+    <div class="actions">
+      <a class="btn btn-accent" href={`mailto:${site.email}`}>{site.email}</a>
+      {
+        socialLinks.map((link) => (
+          <a class="btn btn-dark" href={link.url} target="_blank" rel="noopener noreferrer">
+            {link.label} <span aria-hidden="true">↗</span>
+          </a>
+        ))
+      }
     </div>
+    <p class="location">Based in {site.location}</p>
   </div>
 </section>
 
 <style>
   .contact {
-    background: radial-gradient(70% 60% at 15% 100%, rgba(228, 87, 15, 0.07), transparent 70%);
+    padding-block: clamp(4.5rem, 9vw, 7rem);
+    background:
+      radial-gradient(60% 80% at 100% 0%, rgba(228, 87, 15, 0.22), transparent 60%),
+      var(--ink);
+    color: #ffffff;
   }
 
-  .idx {
-    color: var(--text-dim);
+  .eyebrow {
+    color: #ff9a62;
   }
 
   h2 {
-    margin-top: 1rem;
-    font-size: clamp(2.4rem, 7vw, 5rem);
-    letter-spacing: -0.04em;
+    margin-top: 0.9rem;
+    max-width: 16ch;
+    font-size: clamp(2.3rem, 6vw, 4rem);
+    letter-spacing: -0.035em;
+    line-height: 1.05;
   }
 
-  .email {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin-top: 2.5rem;
-    font-family: var(--font-display);
-    font-size: clamp(1.35rem, 4vw, 2.4rem);
-    font-weight: 500;
-    color: var(--accent-text);
-    border-bottom: 1px solid rgba(228, 87, 15, 0.35);
-    padding-bottom: 0.2rem;
+  .lede {
+    margin-top: 1.25rem;
+    max-width: 36rem;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2.25rem;
+  }
+
+  .actions .btn-accent {
+    min-height: 54px;
+    padding: 0 1.6rem;
+    font-size: 1.05rem;
     overflow-wrap: anywhere;
-    transition: border-color 0.2s var(--ease);
+    white-space: normal;
   }
 
-  .email:hover {
-    border-bottom-color: var(--accent);
+  .btn-dark {
+    min-height: 54px;
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
   }
 
-  .email .arrow {
-    transition: transform 0.2s var(--ease);
-  }
-
-  .email:hover .arrow {
-    transform: translate(3px, -3px);
-  }
-
-  .row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    margin-top: 3rem;
-  }
-
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    list-style: none;
+  .btn-dark:hover {
+    border-color: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.06);
   }
 
   .location {
-    font-size: 0.85rem;
-    color: var(--text-dim);
+    margin-top: 2rem;
+    font-size: 0.93rem;
+    color: rgba(255, 255, 255, 0.55);
   }
 </style>
