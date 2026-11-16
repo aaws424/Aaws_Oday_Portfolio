@@ -1,5 +1,5 @@
 """
-Headless exports for the technical figures on the Terrain Engine project page.
+Headless exports for the technical figures on the STRATA project page (add-on module: `Terrain_Engin`).
 
     blender -b --python te_figures.py -- <out_dir>
 

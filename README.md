@@ -58,17 +58,21 @@ Each project's frontmatter also takes `stats` (key numbers) and `gallery` (image
 `wide: true` spans the full width). `kind: side` plus a one-line `note` shows a project as a compact card
 under the main grid instead of in it (used for PixelScan WSI).
 
-### Regenerating the Terrain Engine figures
+### Regenerating the STRATA figures
 
-The technical figures on the Terrain Engine page (layer progression, erosion models, resolution test,
-data maps, before/after, cover) are built from the add-on's raw exports. With the add-on installed and
-enabled in Blender — this runs headless and does not touch any open Blender session:
+The technical figures on the STRATA page (layer progression, erosion models, resolution test, data maps,
+before/after, shaded relief) are built from the add-on's raw exports. With the add-on installed and enabled
+in Blender (its module is still named `Terrain_Engin`) — this runs headless and does not touch any open
+Blender session:
 
 ```sh
-"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b --python tools/terrain-engine/te_export.py -- C:/tmp/te_out 1024 0 ALPINE
-"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b --python tools/terrain-engine/te_figures.py -- C:/tmp/te_fig
-node tools/terrain-engine/te_figures.mjs . C:/tmp/te_fig C:/tmp/te_out src/assets/projects/terrain-engine
+"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b --python tools/strata/te_export.py -- C:/tmp/te_out 1024 0 ALPINE
+"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe" -b --python tools/strata/te_figures.py -- C:/tmp/te_fig
+node tools/strata/te_figures.mjs . C:/tmp/te_fig C:/tmp/te_out C:/tmp/strata_figures
 ```
+
+The script writes `cover.webp` too; on the site that file is the STRATA logo render, so copy the figures
+you want into `src/assets/projects/strata/` (the script's own cover is `relief-drainage.webp` there).
 
 ### Adding renders
 

@@ -23,8 +23,8 @@ const number = String(index).padStart(2, '0');
           <Image
             src={data.cover}
             alt={data.coverAlt ?? data.title}
-            widths={[480, 800, 1200]}
-            sizes={wide ? '(min-width: 900px) 640px, 100vw' : '(min-width: 900px) 560px, 100vw'}
+            widths={wide ? [600, 1000, 1600, 2000] : [480, 800, 1200]}
+            sizes={wide ? '(min-width: 1200px) 1120px, 100vw' : '(min-width: 900px) 560px, 100vw'}
           />
         ) : (
           <ProjectArt seed={project.id} label={`${number} — ${data.title}`} />
@@ -128,30 +128,26 @@ const number = String(index).padStart(2, '0');
     color: var(--accent-text);
   }
 
+  /* Featured card: full-width 2:1 image on top, text below. */
+  .wide .media {
+    aspect-ratio: 2 / 1;
+  }
+
   @media (min-width: 900px) {
     .wide {
       grid-column: 1 / -1;
     }
 
-    .wide .card-link {
-      flex-direction: row;
-    }
-
-    .wide .media {
-      flex: 0 0 58%;
-      aspect-ratio: auto;
-      min-height: 380px;
-      border-bottom: 0;
-      border-right: 1px solid var(--line);
-    }
-
     .wide .body {
-      justify-content: center;
-      padding: 2.5rem;
+      padding: 2rem 2.5rem 2.25rem;
     }
 
     .wide h3 {
       font-size: 2.3rem;
+    }
+
+    .wide .summary {
+      max-width: 760px;
     }
   }
 </style>

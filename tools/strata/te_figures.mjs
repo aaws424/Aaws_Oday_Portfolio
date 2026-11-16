@@ -1,4 +1,4 @@
-// Compose the technical figures for the Terrain Engine project page from raw exports.
+// Compose the technical figures for the STRATA project page from raw exports.
 //   node te_figures.mjs <projectDir> <figDir (te_figures.py)> <exportDir (te_export.py, for ALPINE data maps)> <outDir>
 import { createRequire } from 'node:module';
 import fs from 'node:fs';

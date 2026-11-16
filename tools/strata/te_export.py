@@ -1,5 +1,5 @@
 """
-Headless Terrain Engine export + render for the portfolio.
+Headless STRATA (formerly Terrain Engine) export + render for the portfolio. The add-on module is still `Terrain_Engin`.
 
     blender -b --python te_export.py -- <out_dir> <grid> <render:0|1> PRESET [PRESET ...]
 

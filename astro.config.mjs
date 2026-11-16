@@ -11,4 +11,6 @@ export default defineConfig({
   base: '/Aaws_Oday_Portfolio',
   integrations: [sitemap()],
   markdown: { shikiConfig: { theme: 'github-light' } },
+  // Terrain Engine was renamed STRATA: keep old links working (Astro does not add `base` to the target)
+  redirects: { '/projects/terrain-engine': '/Aaws_Oday_Portfolio/projects/strata/' },
 });

@@ -1,5 +1,5 @@
 ---
-title: Terrain Engine
+title: STRATA
 role: Add-on Developer · Personal project
 period: '2026'
 order: 1
@@ -19,29 +19,38 @@ highlights:
   - Data maps — height, slope, flow, wear, deposit, curvature, occlusion and lakes (priority-flood pit filling) — drive a procedural mask on every layer, the color bake, EXR / PNG export and point attributes for Geometry Nodes.
   - 'Curve-driven features: draw a Bezier curve to raise ridges, carve valleys and rivers or flatten roads through a GPU signed-distance field.'
   - Work is split into bounded GPU dispatches so 4K grids never trip the Windows GPU watchdog, and a headless test suite and timing report run in background Blender.
-cover: ../../assets/projects/terrain-engine/cover.webp
-coverAlt: Alpine preset at 2048² as shaded relief with contour lines and the drainage network from the flow map
+cover: ../../assets/projects/strata/cover.webp
+coverAlt: The STRATA logo as terrain, eroded into ridges and gullies, rendered top-down
 gallery:
-  - src: ../../assets/projects/terrain-engine/progression.webp
+  - { src: ../../assets/projects/strata/arid-ridges.webp, alt: 'Arid ridges cut by radial erosion gullies, with volumetric clouds' }
+  - { src: ../../assets/projects/strata/dendritic-valleys.webp, alt: 'Dendritic valley network carved through rolling uplands' }
+  - { src: ../../assets/projects/strata/volcanic-gullies.webp, alt: 'Volcanic cones with branching gullies down their flanks' }
+  - { src: ../../assets/projects/strata/terraces.webp, alt: 'Terraced plateaus with fluted, rilled scarps' }
+  - { src: ../../assets/projects/strata/snow-plateaus.webp, alt: 'Pale plateau tops ringed by steep, eroded rims' }
+  - { src: ../../assets/projects/strata/rock-strata.webp, alt: 'Layered rock bands exposed along eroded slopes' }
+  - src: ../../assets/projects/strata/relief-drainage.webp
+    alt: 'Shaded relief of the Alpine preset at 2048², with contour lines and the drainage network from the flow map.'
+    wide: true
+  - src: ../../assets/projects/strata/progression.webp
     alt: 'The Alpine stack, one layer at a time (1024²). Timings are incremental: the layer cache recomputes only from the newly enabled layer.'
     wide: true
-  - src: ../../assets/projects/terrain-engine/erosion-models.webp
+  - src: ../../assets/projects/strata/erosion-models.webp
     alt: 'One base terrain through each hydraulic model, with the resulting flow maps: droplets cut fine gullies, the pipe model carves dendritic channels, stream power builds long valley networks.'
     wide: true
-  - src: ../../assets/projects/terrain-engine/resolution.webp
+  - src: ../../assets/projects/strata/resolution.webp
     alt: 'Resolution independence: the same stack at 256² to 2048² keeps its landforms while detail increases. Full-stack generation times on an RTX 3050.'
     wide: true
-  - src: ../../assets/projects/terrain-engine/data-maps.webp
+  - src: ../../assets/projects/strata/data-maps.webp
     alt: 'Data maps computed on the GPU, used for masks, the color bake, export and Geometry Nodes attributes.'
     wide: true
-  - src: ../../assets/projects/terrain-engine/before-after.webp
+  - src: ../../assets/projects/strata/before-after.webp
     alt: 'Color bake before and after the simulation layers (top-down).'
     wide: true
 ---
 
 ## Overview
 
-Terrain Engine brings a node-graph terrain workflow into Blender. Every terrain is a stack of layers —
+STRATA brings a node-graph terrain workflow into Blender. Every terrain is a stack of layers —
 generators, shaping operations and simulations — each editing a single floating-point heightmap on the GPU.
 Layers can be masked by any data map (height, slope, flow, wear, curvature…), so effects like "ridged detail
 only on high ground" or "rock where erosion wore the surface" come for free. The result is baked into a
