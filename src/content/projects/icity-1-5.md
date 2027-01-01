@@ -2,6 +2,7 @@
 title: iCity 1.5
 role: Blender Add-on Developer
 period: Summer 2024
+company: Parametra
 order: 2
 summary: Procedural city blocks for Blender — parcel subdivision, algorithmic house fitting, context-aware yard scattering and lot-specific fences and walls.
 tags: [Python, Blender API, Procedural generation, Scattering]
@@ -17,7 +18,7 @@ videos:
 
 ## Overview
 
-iCity 1.5 generates residential neighborhoods from city blocks. Blocks are split into parcels, house models
+iCity is Parametra's city generator for Blender. Version 1.5 generates residential neighborhoods from city blocks. Blocks are split into parcels, house models
 are test-fitted to each lot, and yards are populated by a scattering system that adapts to the size of the
 lot and the house. Fences and walls are then generated to match each individual lot.
 

@@ -9,6 +9,8 @@ const projects = defineCollection({
       title: z.string(),
       role: z.string(),
       period: z.string(),
+      /** Company that owns the product, when it isn't Aaws's own. Shown as a credit on the card and project page. */
+      company: z.string().optional(),
       /** Position in the work grid (1 = first). */
       order: z.number(),
       /** Wide card on the home page. */

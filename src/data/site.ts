@@ -53,6 +53,7 @@ export const experience = [
     role: 'Technical 3D Artist',
     period: 'Sep 2024 — Present',
     points: [
+      'Work on iCity, iCrowds and iCars, the company\'s Blender add-ons for procedural cities, crowds and traffic.',
       'Architect custom Python add-ons and tools that extend core software functionality, streamline artist pipelines and reduce manual workflow bottlenecks.',
       'Integrate local large language models and AI image-generation pipelines into existing workflows to accelerate PBR material creation.',
     ],

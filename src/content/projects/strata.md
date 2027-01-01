@@ -1,51 +1,74 @@
 ---
 title: STRATA
-role: Add-on Developer · Personal project
+role: Creator and developer · My own product
 period: '2026'
 order: 1
 featured: true
-summary: A Gaea / World Machine-style terrain generator that lives inside Blender — a non-destructive layer stack of generators, shaping operations and erosion simulations, running entirely in GPU compute shaders.
-tags: [Python, GLSL compute, Blender gpu module, Simulation]
+summary: A Blender add-on for whole landscapes, from the first noise layer to the last tree — GPU-eroded terrain, materials, forests, seasons and game-engine export. Designed, built and sold by me on Superhive.
+tags: [Python, GLSL compute, Blender gpu module, Geometry Nodes, Simulation]
 stats:
-  - { value: '34', label: 'GLSL compute shaders' }
-  - { value: '27', label: 'layer types' }
-  - { value: '3', label: 'hydraulic erosion models' }
-  - { value: '1.1–3.1 s', label: 'full 1024² stack on an RTX 3050' }
+  - { value: '40', label: 'GLSL compute shaders' }
+  - { value: '28', label: 'layer types' }
+  - { value: '23', label: 'terrain presets' }
+  - { value: '56', label: 'plant and rock species' }
 highlights:
-  - Non-destructive layer stack that runs entirely on the GPU through Blender's gpu module and GLSL compute shaders, with a per-layer cache so live updates resume from the first changed layer.
-  - Three hydraulic erosion models — droplet particles, a shallow-water pipe model (Mei et al.) and stream-power fluvial erosion with flow accumulation, hillslope diffusion and uplift — plus thermal, snow and wind erosion.
-  - 'Resolution-independent erosion: parameters are defined on a 512 reference grid and rescaled internally, so a stack tuned at 512² looks the same at 2048².'
-  - Generators for Perlin, ridged multifractal, billow, simplex, Worley, Swiss and Jordan turbulence, Voronoi and shape primitives, plus image / DEM import and captured sculpt edits.
-  - Data maps — height, slope, flow, wear, deposit, curvature, occlusion and lakes (priority-flood pit filling) — drive a procedural mask on every layer, the color bake, EXR / PNG export and point attributes for Geometry Nodes.
-  - 'Curve-driven features: draw a Bezier curve to raise ridges, carve valleys and rivers or flatten roads through a GPU signed-distance field.'
-  - Work is split into bounded GPU dispatches so 4K grids never trip the Windows GPU watchdog, and a headless test suite and timing report run in background Blender.
+  - Non-destructive layer stack that runs on the GPU through Blender's gpu module and GLSL compute shaders, with a per-layer cache so live updates resume from the first changed layer.
+  - Three hydraulic erosion models — droplet particles, a shallow-water pipe model (Mei et al.) and stream-power fluvial erosion — plus soil and bedrock, thermal, snow and wind erosion.
+  - 'Forests that follow the terrain: Match Terrain plants trees, ground plants, rocks and cliffs between the shore and the snow line, with automatic level of detail.'
+  - Seasons and wind for the whole forest. Leaves turn or fall, grass dries, evergreens stay, and gusts travel over the land.
+  - Several terrains in one scene, each with its own layers, colours, materials and size.
+  - 'Displace in Shader: renders lift a flat grid to full height with adaptive subdivision in Cycles, while the viewport stays light.'
+  - A stack of 47 CC0 PBR materials placed by data maps such as slope, wear, deposit and flow.
+  - Export for Unreal and Unity — height and data maps, splat maps, tiles, and the forest as a placement table with FBX or glTF models.
 cover: ../../assets/projects/strata/cover.webp
-coverAlt: The STRATA logo as terrain, eroded into ridges and gullies, rendered top-down
+coverAlt: The STRATA logo as snow-covered rocky ridges rising from dark green forest, seen from above
 gallery:
+  - { src: ../../assets/projects/strata/alpine-lake.webp, alt: 'Alpine lake under snow-capped peaks, with conifers down to the shore' }
+  - { src: ../../assets/projects/strata/volcano-jungle.webp, alt: 'Volcano rising out of dense jungle' }
+  - { src: ../../assets/projects/strata/autumn-lake.webp, alt: 'Autumn forest on the shores of a mountain lake' }
+  - { src: ../../assets/projects/strata/canyon.webp, alt: 'Banded red canyon walls cut by erosion' }
+  - { src: ../../assets/projects/strata/snow-forest.webp, alt: 'Snow-covered conifer forest below a mountain range' }
+  - { src: ../../assets/projects/strata/mediterranean-bay.webp, alt: 'Turquoise bay between layered cliffs' }
+  - src: ../../assets/projects/strata/seasons.webp
+    alt: 'One landscape in spring, summer, autumn and winter, changed with the Season setting.'
+    wide: true
+  - src: ../../assets/projects/strata/workflow.webp
+    alt: 'The same scene step by step: noise, erosion, materials, forest and winter.'
+    wide: true
+  - src: ../../assets/projects/strata/forests.webp
+    alt: 'Forest presets inspired by real places: the Hallerbos bluebells, the Pando aspens and the Arashiyama bamboo grove.'
+    wide: true
   - { src: ../../assets/projects/strata/arid-ridges.webp, alt: 'Arid ridges cut by radial erosion gullies, with volumetric clouds' }
   - { src: ../../assets/projects/strata/dendritic-valleys.webp, alt: 'Dendritic valley network carved through rolling uplands' }
-  - { src: ../../assets/projects/strata/volcanic-gullies.webp, alt: 'Volcanic cones with branching gullies down their flanks' }
-  - { src: ../../assets/projects/strata/terraces.webp, alt: 'Terraced plateaus with fluted, rilled scarps' }
-  - { src: ../../assets/projects/strata/snow-plateaus.webp, alt: 'Pale plateau tops ringed by steep, eroded rims' }
-  - { src: ../../assets/projects/strata/rock-strata.webp, alt: 'Layered rock bands exposed along eroded slopes' }
   - src: ../../assets/projects/strata/erosion-models.webp
     alt: 'One base terrain through each hydraulic model, with the resulting flow maps: droplets cut fine gullies, the pipe model carves dendritic channels, stream power builds long valley networks.'
     wide: true
-  - src: ../../assets/projects/strata/progression.webp
-    alt: 'The Alpine stack, one layer at a time (1024²). Timings are incremental: the layer cache recomputes only from the newly enabled layer.'
-    wide: true
+videos:
+  - { id: SnZA4j8lxjo, title: 'Strata promo: six landscapes in 34 seconds' }
+links:
+  - { label: 'View on Superhive', url: 'https://superhivemarket.com/products/strata' }
 ---
 
 ## Overview
 
-STRATA brings a node-graph terrain workflow into Blender. Every terrain is a stack of layers —
-generators, shaping operations and simulations — each editing a single floating-point heightmap on the GPU.
-Layers can be masked by any data map (height, slope, flow, wear, curvature…), so effects like "ridged detail
-only on high ground" or "rock where erosion wore the surface" come for free. The result is baked into a
-color map and a mesh with float attributes ready for Geometry Nodes scattering.
+Strata takes a landscape from an empty Blender scene to a finished shot or a game-engine export. It is my own
+product: I designed it, wrote it and sell it on Superhive for Blender 5.2 and newer.
 
-The two technical figures in the gallery are generated from the add-on's own raw exports, produced headless
-in background Blender.
+1. **Shape.** Generate an eroded terrain from a preset or your own layers.
+2. **Texture.** Place rock, grass, scree and snow where the ground calls for them.
+3. **Plant.** Match Terrain adds a forest, rocks and cliffs that suit the terrain.
+4. **Set the scene.** Choose the season and the wind.
+5. **Deliver.** Render it, or export maps, plants and models for Unreal and Unity.
+
+Every step stays editable: move a mountain, and the materials and the forest follow.
+
+## What's new
+
+- **1.5, December 2026:** several terrains in one scene, each with its own layers, materials and size.
+- **1.4, December 2026:** forests, seasons and wind became part of Strata, along with Displace in Shader, splat
+  maps, tiled export and a Generate that shows its progress and can be cancelled.
+- **1.3, December 2026:** soil and bedrock erosion, gradient colouring, and a GPU preview that cuts a live update on
+  a 2048² grid from 1.3 s to about 0.25 s.
 
 ## Architecture
 
@@ -59,9 +82,9 @@ layer 0 ─► layer 1 ─► … ─► layer N ─► heightmap ─► data ma
 - **Layer cache.** The pipeline snapshots after every layer and resumes from the first changed one, which is
   what makes live slider updates usable at 2048². A `Bake` layer freezes everything above it on demand.
 - **Data maps on demand.** Flow, slope, curvature, occlusion and lakes are computed from the heightmap only
-  when a mask, the color bake or an export asks for them; wear and deposit come from the last erosion layer.
-- **Outputs.** A `TerrainColorMap` image, a mesh with `te_*` float attributes for Geometry Nodes, and
-  32-bit EXR / 16-bit PNG export of every map.
+  when a mask, the color bake or an export asks for them; wear and deposit add up every erosion layer.
+- **Outputs.** A mesh with float attributes for Geometry Nodes, 32-bit EXR / 16-bit PNG export of every map, splat
+  maps for the material layers, and the forest as a table of plants with their models.
 
 ## Three hydraulic models
 
@@ -91,29 +114,18 @@ All erosion parameters are defined on a 512 reference grid. For a grid of size N
 | erosion per visit | ÷ r | each cell is visited r times more often |
 | evaporation, inertia | per-step rate ^ (1/r) | per-step rates become per-reference-cell rates |
 
-A stack tuned at 512² therefore looks the same at 2048² — it just costs more work (16× the droplets, each
-living 4× longer). Measured for the full Alpine stack on an RTX 3050: 0.12 s at 256², 0.30 s at 512²,
-1.21 s at 1024² and 11.25 s at 2048².
+A stack tuned at 512² therefore keeps the same look at 2048². It just costs more work: 16× the droplets, each
+living 4× longer.
 
 ## Engineering for the GPU
 
-- **No watchdog resets.** A single long dispatch trips the Windows GPU timeout (TDR) and takes Blender down.
-  Droplets run in batches of roughly 4 M simulation steps (~0.1–0.3 s each), so a 4K resolution-independent
-  run — about 9 M droplets × 350 steps — completes safely.
-- **34 compute shaders**, one per pass, compiled through Blender's `gpu` module, with a uniform block for the
-  color-bake parameters.
-- **Tested headless.** A regression suite (`blender -b -P tests/run_tests.py`) generates small stacks and
-  asserts output statistics: no NaNs, expected ranges, data maps present, erosion actually changed the
-  terrain, cache and preview behave.
+- **No watchdog resets.** A single long dispatch trips the Windows GPU timeout (TDR) and takes Blender down. Long
+  simulations run in bounded batches, and the interval between GPU syncs adapts to how fast each batch finishes.
+- **40 compute shaders**, one per pass, compiled through Blender's `gpu` module.
+- **Cancellable.** Generate reports the layer it is on, and stopping it keeps the previous terrain and the layers
+  already cached.
 
 ## Performance
 
-Full preset stacks at 1024², including the extra data maps, measured headless in Blender 5.2 on an RTX 3050:
-
-| Preset | Simulation layers | Time |
-|---|---|---|
-| Volcanic Island | Droplet erosion | 1.1 s |
-| Badlands | Stream power, thermal, droplet | 2.3 s |
-| Swiss Alps | Stream power, droplet, thermal, snow | 2.4 s |
-| Alpine Mountains | Stream power, droplet, thermal | 3.1 s |
-| Canyon Mesas | Shallow-water pipe, thermal | 3.1 s |
+On a mid-range RTX 3050, half of the 23 presets build in under 3 seconds at 1024 × 1024, and the slowest takes
+about 9.

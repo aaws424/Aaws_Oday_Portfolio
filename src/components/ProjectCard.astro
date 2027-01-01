@@ -35,7 +35,7 @@ const metric = data.stats?.[0];
       <div class="head">
         <div>
           <h3>{data.title}</h3>
-          <p class="role">{data.role} · {data.period}</p>
+          <p class="role">{data.company && <strong>{data.company} product · </strong>}{data.role} · {data.period}</p>
         </div>
         {
           metric && (

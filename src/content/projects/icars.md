@@ -2,12 +2,13 @@
 title: iCars
 role: Blender Add-on Developer & Designer
 period: Winter 2025
+company: Parametra
 order: 4
 summary: Vehicle animation, drivable physics and city traffic for Blender — a drift-aware path animation tool, a game-style driving system with full physics control, and traffic simulation on iCity's procedural cities.
 tags: [Python, Blender API, Vehicle physics, Traffic simulation]
 stats:
-  - { value: '300+', label: 'sales on Superhive' }
-  - { value: '700+', label: 'downloads' }
+  - { value: '300+', label: 'product sales on Superhive' }
+  - { value: '700+', label: 'product downloads' }
   - { value: '3', label: 'core systems' }
 highlights:
   - Built a path-based animation system — draw a curve, and the car's drift is precomputed with a preview of where the car will be further along the path; drift angle and speed are edited in a GUI.
@@ -32,7 +33,7 @@ links:
 
 ## Overview
 
-iCars covers the three things artists need from cars in a scene: animating a hero car quickly, driving one
+iCars is Parametra's vehicle add-on for Blender. It covers the three things artists need from cars in a scene: animating a hero car quickly, driving one
 with believable physics, and filling a whole city with traffic. It is sold on Superhive as a full bundle or
 as separate Vehicles, Animation and Traffic packs, plus a free edition.
 

@@ -2,15 +2,16 @@
 title: iCrowds
 role: Blender Add-on Developer & Designer
 period: Winter 2026
+company: Parametra
 order: 3
 summary: A suite of six connected crowd systems for Blender — static scatter, stadiums, walkers, task-driven city agents, crowd flow and ragdolls — that share agents and tools and plug into iCity's procedural cities.
 tags: [Python, Blender API, Crowd simulation, Ragdoll physics]
 stats:
-  - { value: '400+', label: 'sales on Superhive' }
+  - { value: '400+', label: 'product sales on Superhive' }
   - { value: '6', label: 'connected crowd systems' }
   - { value: '2.21', label: 'current version' }
 highlights:
-  - Designed six connected crowd systems — scatter, stadium, walkers, city, fluid and ragdoll — so a crowd made in one system can be handed to another.
+  - Worked across six connected crowd systems — scatter, stadium, walkers, city, fluid and ragdoll — so a crowd made in one system can be handed to another.
   - Built static crowds on the ground, curves, mesh vertices and stadium seats, tied into procedural stadium generation, with density, rotation, clothing, LOD and animation controls.
   - Created walkers that follow drawn curves with density and speed controls and self-collision avoidance.
   - Implemented task-driven city agents on iCity sidewalks (eat, use the restroom…) prioritised by importance, moving on to the next task when one is done.
@@ -34,7 +35,7 @@ links:
 
 ## Overview
 
-iCrowds is not one tool but a set of crowd systems that work together. Static systems fill stadiums, parks
+iCrowds is Parametra's crowd add-on for Blender. It is not one tool but a set of crowd systems that work together. Static systems fill stadiums, parks
 and streets with people; dynamic systems make them walk, follow daily tasks or flow as a crowd; the ragdoll
 system turns any of them into physics-driven characters. Crowds created by one system can be passed to
 another, and the city and stadium systems connect directly to procedural generation. It ships on Superhive

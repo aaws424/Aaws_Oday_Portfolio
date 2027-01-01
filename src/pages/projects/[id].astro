@@ -30,6 +30,7 @@ const resolve = (url: string) => (url.startsWith('/') ? withBase(url) : url);
         <h1>{data.title}</h1>
         <p class="lede">{data.summary}</p>
         <dl class="meta">
+          {data.company && <div><dt>Product by</dt><dd>{data.company}</dd></div>}
           <div><dt>Role</dt><dd>{data.role}</dd></div>
           <div><dt>Year</dt><dd>{data.period}</dd></div>
           <div class="stack"><dt>Stack</dt><dd>{data.tags.join(' · ')}</dd></div>
@@ -84,7 +85,7 @@ const resolve = (url: string) => (url.startsWith('/') ? withBase(url) : url);
 
       <div class="reading">
         <section class="built" aria-labelledby="built-title">
-          <h2 id="built-title">What I built</h2>
+          <h2 id="built-title">{data.company ? 'What I worked on' : 'What I built'}</h2>
           <ul>
             {data.highlights.map((item) => <li>{item}</li>)}
           </ul>

@@ -2,6 +2,7 @@
 title: iCity 2.0 Core Backend
 role: C++ Developer
 period: Summer 2026
+company: Parametra
 order: 5
 summary: A native C++ backend for procedural city generation — computational geometry that turns city bounds into blocks, lots and efficiently packed layouts.
 tags: [C++, OpenMesh, Straight skeleton, Shape packing]
@@ -13,7 +14,7 @@ highlights:
 
 ## Overview
 
-The 2.0 core moves iCity's city generation onto a native C++ foundation built for heavy geometry work.
+The 2.0 core moves the city generation of iCity, Parametra's city generator for Blender, onto a native C++ foundation built for heavy geometry work.
 City bounds are split into blocks and lots with straight skeleton algorithms, so subdivision follows the
 shape of each block instead of a fixed grid. 2D shape packing then distributes content inside the
 generated bounds as efficiently as possible.
